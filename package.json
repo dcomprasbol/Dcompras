@@ -27,15 +27,18 @@
     "@supabase/supabase-js": "^2.110.6",
     "@types/leaflet": "^1.9.22",
     "framer-motion": "^13.1.1",
+    "jsqr": "^1.4.0",
     "leaflet": "^1.9.4",
     "next": "14.2.35",
     "postgres": "^3.4.9",
+    "qrcode": "^1.5.4",
     "react": "18.3.1",
     "react-dom": "18.3.1",
     "sharp": "0.33.5"
   },
   "devDependencies": {
     "@types/node": "22.10.2",
+    "@types/qrcode": "^1.5.5",
     "@types/react": "18.3.10",
     "@types/react-dom": "18.3.0",
     "autoprefixer": "10.4.20",

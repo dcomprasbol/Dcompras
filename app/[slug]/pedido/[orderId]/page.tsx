@@ -11,7 +11,7 @@ import PaymentStatusPoller from "@/components/PaymentStatusPoller";
 import ReportButton from "@/components/ReportButton";
 import PaymentReceiptUpload from "@/components/PaymentReceiptUpload";
 import PickupStatusCard from "@/components/PickupStatusCard";
-import { getPickupPoint } from "@/lib/pickup";
+import { ensurePickupTicket, getPickupPoint } from "@/lib/pickup";
 import Icon, { Rating } from "@/components/Icon";
 
 export const dynamic = "force-dynamic";
@@ -104,6 +104,7 @@ export default async function OrderTrackingPage({
       : `Hola, hice un pedido #${code} por ${formatBs(totalToCharge)} en ${store.name}. Mi nombre es ${order.customerName}.`
   );
   const pickupPoint = order.pickupPointId ? await getPickupPoint(order.pickupPointId) : null;
+  const pickupTicket = pickupPoint ? order.pickupTicket ?? (await ensurePickupTicket(order.id)) : null;
 
   // Este pedido no quedó atado a ninguna cuenta (compró como invitado) — lo
   // invitamos a crear una así el próximo pedido (en esta tienda o en
@@ -262,10 +263,12 @@ export default async function OrderTrackingPage({
             }}
             status={order.pickupStatus}
             code={order.pickupCode}
+            ticket={pickupTicket}
             deadline={order.pickupDeadline}
             fee={order.pickupFee ?? pickupPoint.fee}
             storageFeePerDay={pickupPoint.storageFeePerDay}
             pickedUpAt={order.pickupPickedUpAt}
+            ticketHref={`/${params.slug}/pedido/${order.id}/retiro`}
           />
         </RevealOnScroll>
       )}

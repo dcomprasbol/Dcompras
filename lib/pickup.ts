@@ -4,7 +4,14 @@
 
 import { sql, dbReady, newId, nowISO } from "@/lib/db";
 import { getOrderById, updateOrderStatus, type Order } from "@/lib/repo";
-import { addBusinessDays, generatePickupCode } from "@/lib/pickupRules";
+import {
+  addBusinessDays,
+  dropoffDeadline,
+  generatePickupCode,
+  generatePickupTicket,
+  orderShortCode,
+  type PickupOrderView,
+} from "@/lib/pickupRules";
 
 export type PickupPoint = {
   id: string;
@@ -106,24 +113,89 @@ export async function isOperatorOf(email: string, pointId: string): Promise<bool
 
 export type PickupOrder = Order & { storeName: string; storeWhatsapp: string; storeSlug: string };
 
-/** Pedidos de un punto que importan al encargado (sin los ya cerrados hace más de 7 días). */
-export async function listPickupOrders(pointId: string): Promise<PickupOrder[]> {
+/** Pedidos con retiro en punto que todavía no tienen ticket (los de antes del QR). */
+async function fillMissingTickets(where: { pointId?: string }): Promise<void> {
+  const rows = where.pointId
+    ? await sql<{ id: string }[]>`SELECT id FROM orders WHERE pickup_point_id = ${where.pointId} AND pickup_ticket IS NULL`
+    : await sql<{ id: string }[]>`SELECT id FROM orders WHERE pickup_point_id IS NOT NULL AND pickup_ticket IS NULL`;
+  for (const r of rows) {
+    await sql`UPDATE orders SET pickup_ticket = ${generatePickupTicket()} WHERE id = ${r.id} AND pickup_ticket IS NULL`;
+  }
+}
+
+/** Asegura que el pedido tenga ticket y lo devuelve (para imprimirlo). */
+export async function ensurePickupTicket(orderId: string): Promise<string | null> {
   await dbReady;
-  const rows = await sql<{ id: string; storeName: string; storeWhatsapp: string; storeSlug: string }[]>`
-    SELECT o.id, s.name AS store_name, s.whatsapp AS store_whatsapp, s.slug AS store_slug
-    FROM orders o JOIN stores s ON s.id = o.store_id
-    WHERE o.pickup_point_id = ${pointId}
+  await sql`
+    UPDATE orders SET pickup_ticket = ${generatePickupTicket()}
+    WHERE id = ${orderId} AND pickup_point_id IS NOT NULL AND pickup_ticket IS NULL
+  `;
+  const rows = await sql<{ pickupTicket: string | null }[]>`SELECT pickup_ticket FROM orders WHERE id = ${orderId}`;
+  return rows[0]?.pickupTicket ?? null;
+}
+
+/**
+ * Pedidos de un punto (o de todos, para el admin): los que están por llegar,
+ * los que están en el almacén, y los entregados o devueltos en los últimos
+ * `historyDays` días.
+ */
+export async function listPickupOrders(
+  pointId: string | null,
+  historyDays = 30
+): Promise<PickupOrderView[]> {
+  await dbReady;
+  await fillMissingTickets({ pointId: pointId ?? undefined });
+  const rows = await sql<
+    { id: string; storeName: string; storeWhatsapp: string; storeSlug: string; pointName: string; dropoffDays: number }[]
+  >`
+    SELECT o.id, s.name AS store_name, s.whatsapp AS store_whatsapp, s.slug AS store_slug, p.name AS point_name, p.dropoff_days
+    FROM orders o
+    JOIN stores s ON s.id = o.store_id
+    JOIN pickup_points p ON p.id = o.pickup_point_id
+    WHERE ${pointId ? sql`o.pickup_point_id = ${pointId}` : sql`o.pickup_point_id IS NOT NULL`}
       AND (
         o.pickup_status IN ('esperando_vendedor', 'en_punto')
-        OR COALESCE(o.pickup_picked_up_at, o.pickup_returned_at)::timestamptz >= now() - interval '7 days'
+        OR COALESCE(o.pickup_picked_up_at, o.pickup_returned_at)::timestamptz >= now() - make_interval(days => ${historyDays}::int)
       )
     ORDER BY o.created_at DESC
-    LIMIT 300
+    LIMIT 500
   `;
-  const out: PickupOrder[] = [];
+  const out: PickupOrderView[] = [];
   for (const r of rows) {
-    const order = await getOrderById(r.id);
-    if (order) out.push({ ...order, storeName: r.storeName, storeWhatsapp: r.storeWhatsapp, storeSlug: r.storeSlug });
+    const o = await getOrderById(r.id);
+    if (!o || !o.pickupPointId || !o.pickupStatus) continue;
+    out.push({
+      id: o.id,
+      code: orderShortCode(o.id),
+      ticket: o.pickupTicket ?? "",
+      pointId: o.pickupPointId,
+      pointName: r.pointName,
+      customerName: o.customerName,
+      customerPhone: o.customerPhone,
+      storeName: r.storeName,
+      storeWhatsapp: r.storeWhatsapp,
+      storeSlug: r.storeSlug,
+      paid: Boolean(o.paidAt),
+      paidAt: o.paidAt,
+      paymentMethod: o.paymentMethod,
+      total: o.total,
+      dropoffDeadline:
+        o.pickupStatus === "esperando_vendedor" && (o.paidAt || o.paymentMethod !== "qr")
+          ? dropoffDeadline(o.paidAt ?? o.createdAt, r.dropoffDays).toISOString()
+          : null,
+      pickupStatus: o.pickupStatus,
+      pickupFee: o.pickupFee,
+      pickupDeadline: o.pickupDeadline,
+      pickupReceivedAt: o.pickupReceivedAt,
+      pickupReceivedBy: o.pickupReceivedBy,
+      pickupIntakePhoto: o.pickupIntakePhoto,
+      pickupPickedUpAt: o.pickupPickedUpAt,
+      pickupDeliveredBy: o.pickupDeliveredBy,
+      pickupCollectedAmount: o.pickupCollectedAmount,
+      pickupReturnedAt: o.pickupReturnedAt,
+      createdAt: o.createdAt,
+      items: o.items.map((i) => ({ label: i.label, quantity: i.quantity })),
+    });
   }
   return out;
 }

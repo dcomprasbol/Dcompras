@@ -386,8 +386,18 @@ export default function AdminOrders({ slug }: { slug: string }) {
                       .
                     </p>
                     <p className="mt-1">
-                      Escribe en el paquete: <span className="font-mono font-bold text-ink">#{orderCode(order.id)} · {order.customerName}</span>
+                      Pega el ticket con QR en el paquete (o escribe{" "}
+                      <span className="font-mono font-bold text-ink">#{orderCode(order.id)} · {order.customerName}</span>).
                     </p>
+                    <a
+                      href={`/admin/${slug}/ticket/${order.id}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="mt-2 inline-flex items-center gap-1.5 rounded-lg bg-ink px-3 py-2 text-xs font-bold text-white"
+                    >
+                      <Icon name="qr" mono className="h-3.5 w-3.5" />
+                      Imprimir ticket del paquete
+                    </a>
                   </>
                 ) : (
                   <p className="mt-1">Cuando el pedido esté pagado, lo llevas al punto.</p>

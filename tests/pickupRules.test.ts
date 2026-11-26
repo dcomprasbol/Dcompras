@@ -1,5 +1,16 @@
 import { describe, expect, it } from "vitest";
-import { addBusinessDays, amountToCollect, daysOverdue, dropoffDeadline, generatePickupCode, whatsappNumber } from "@/lib/pickupRules";
+import {
+  addBusinessDays,
+  amountToCollect,
+  buyerQrValue,
+  daysOverdue,
+  dropoffDeadline,
+  generatePickupCode,
+  generatePickupTicket,
+  packageQrValue,
+  parsePickupQr,
+  whatsappNumber,
+} from "@/lib/pickupRules";
 
 describe("addBusinessDays (lunes a sábado)", () => {
   it("salta los domingos", () => {
@@ -48,5 +59,29 @@ describe("código de retiro y WhatsApp", () => {
     expect(whatsappNumber("71234567")).toBe("59171234567");
     expect(whatsappNumber("+591 71234567")).toBe("59171234567");
     expect(whatsappNumber("712-34-567")).toBe("59171234567");
+  });
+});
+
+describe("QR del paquete", () => {
+  it("el ticket tiene 10 caracteres sin letras que se confundan", () => {
+    const t = generatePickupTicket();
+    expect(t).toMatch(/^[A-HJKMNP-Z2-9]{10}$/);
+  });
+  it("lee el QR del paquete", () => {
+    expect(parsePickupQr(packageQrValue("ABCDE23456"))).toEqual({ ticket: "ABCDE23456", code: null });
+  });
+  it("lee el QR de retiro del comprador con su código", () => {
+    expect(parsePickupQr(buyerQrValue("ABCDE23456", "4821"))).toEqual({ ticket: "ABCDE23456", code: "4821" });
+  });
+  it("acepta el ticket escrito a mano", () => {
+    expect(parsePickupQr(" abcde23456 ")).toEqual({ ticket: "ABCDE23456", code: null });
+  });
+  it("rechaza QR que no son de Dcompras", () => {
+    expect(parsePickupQr("https://otra.com/pagar?t=ABCDE23456")).toBeNull();
+    expect(parsePickupQr("https://www.dcompras.shop/punto?t=corto")).toBeNull();
+    expect(parsePickupQr("hola")).toBeNull();
+  });
+  it("ignora un código que no tiene 4 dígitos", () => {
+    expect(parsePickupQr("https://www.dcompras.shop/punto?t=ABCDE23456&c=12")).toEqual({ ticket: "ABCDE23456", code: null });
   });
 });

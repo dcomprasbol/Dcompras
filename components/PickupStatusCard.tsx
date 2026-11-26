@@ -2,7 +2,8 @@
 // seguimiento). Sin hooks: se renderiza en el servidor.
 import Icon from "@/components/Icon";
 import { formatBs } from "@/lib/utils";
-import { amountToCollect } from "@/lib/pickupRules";
+import { amountToCollect, buyerQrValue } from "@/lib/pickupRules";
+import QrCode from "@/components/QrCode";
 
 type Point = {
   name: string;
@@ -22,18 +23,22 @@ export default function PickupStatusCard({
   point,
   status,
   code,
+  ticket,
   deadline,
   fee,
   storageFeePerDay,
   pickedUpAt,
+  ticketHref,
 }: {
   point: Point;
   status: string;
   code: string | null;
+  ticket: string | null;
   deadline: string | null;
   fee: number;
   storageFeePerDay: number;
   pickedUpAt: string | null;
+  ticketHref?: string;
 }) {
   const due = amountToCollect(fee, storageFeePerDay, deadline);
   return (
@@ -61,7 +66,17 @@ export default function PickupStatusCard({
           <div className="mt-3 border-2 border-dashed border-ink/20 p-4 text-center">
             <p className="text-[11px] font-semibold uppercase tracking-wider text-ink/40">Tu código de retiro</p>
             <p className="font-mono text-4xl font-bold tracking-[0.3em] text-ink">{code}</p>
-            <p className="mt-1 text-xs text-ink/50">Dáselo al encargado junto con tu nombre.</p>
+            {ticket && code && (
+              <QrCode value={buyerQrValue(ticket, code)} size={150} className="mx-auto mt-3" label="QR de retiro" />
+            )}
+            <p className="mt-1 text-xs text-ink/50">
+              {ticket ? "Muéstrale este QR al encargado, o díctale el código." : "Dáselo al encargado junto con tu nombre."}
+            </p>
+            {ticketHref && (
+              <a href={ticketHref} className="mt-2 inline-block text-xs font-semibold text-ink underline underline-offset-2">
+                Abrir mi ticket de retiro
+              </a>
+            )}
           </div>
           <div className="mt-3 space-y-1 text-xs text-ink/60">
             {deadline && (

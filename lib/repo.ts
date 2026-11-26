@@ -2,6 +2,7 @@ import { sql, dbReady, newId, nowISO } from "@/lib/db";
 import { calculateCommission, type CommissionPayer } from "@/lib/commission";
 import { persistImage, persistImages } from "@/lib/storage";
 import { isAutoQrEnabled } from "@/lib/paymentConfig";
+import { generatePickupTicket } from "@/lib/pickupRules";
 
 export type Store = {
   id: string;
@@ -111,6 +112,7 @@ export type Order = {
   pickupHandoverPhoto: string | null;
   pickupCollectedAmount: number | null;
   pickupReturnedAt: string | null;
+  pickupTicket: string | null;
   createdAt: string;
   items: OrderItem[];
 };
@@ -835,13 +837,14 @@ export async function createOrderWithItems(
       INSERT INTO orders (
         id, store_id, customer_name, customer_phone, customer_address,
         delivery_type, delivery_lat, delivery_lng, payment_method, status, total, buyer_id, created_at,
-        commission_payer, marketing_opt_in, pickup_point_id, pickup_fee, pickup_status
+        commission_payer, marketing_opt_in, pickup_point_id, pickup_fee, pickup_status, pickup_ticket
       )
       VALUES (
         ${orderId}, ${storeId}, ${customer.customerName}, ${customer.customerPhone}, ${customer.customerAddress},
         ${customer.deliveryType}, ${customer.deliveryLat}, ${customer.deliveryLng}, ${paymentMethod}, 'pendiente', ${total}, ${buyerId}, ${createdAt},
         ${extra.commissionPayer ?? "comprador"}, ${Boolean(extra.marketingOptIn)},
-        ${extra.pickup?.pointId ?? null}, ${extra.pickup?.fee ?? null}, ${extra.pickup ? "esperando_vendedor" : null}
+        ${extra.pickup?.pointId ?? null}, ${extra.pickup?.fee ?? null}, ${extra.pickup ? "esperando_vendedor" : null},
+        ${extra.pickup ? generatePickupTicket() : null}
       )
     `;
 

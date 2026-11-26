@@ -32,7 +32,8 @@ import ReportsPanel from "@/components/platform/ReportsPanel";
 import DeletedStoresPanel from "@/components/platform/DeletedStoresPanel";
 import StoreDirectory from "@/components/platform/StoreDirectory";
 import PickupPointsAdmin from "@/components/platform/PickupPointsAdmin";
-import { listPickupPoints, listOperators } from "@/lib/pickup";
+import { listPickupPoints, listOperators, listPickupOrders } from "@/lib/pickup";
+import PickupOrdersOverview from "@/components/platform/PickupOrdersOverview";
 import PlatformNav, {
   isPlatformSection,
   sectionHref,
@@ -157,15 +158,24 @@ export default async function PlataformaPage({
 // Puntos Dcompras: dónde se dejan y retiran los paquetes. Se crean desde un
 // mapa; cada punto tiene sus encargados (rol operador, entran a /punto).
 async function PuntosSection() {
-  const points = await listPickupPoints();
+  const [points, pickupOrders] = await Promise.all([listPickupPoints(), listPickupOrders(null)]);
   const withOperators = await Promise.all(points.map(async (p) => ({ ...p, operators: await listOperators(p.id) })));
   return (
+    <>
+    <section className="mb-6">
+      <h1 className="font-display text-xl font-bold text-ink">Paquetes en los puntos</h1>
+      <p className="mb-4 mt-1 max-w-3xl text-sm text-ink/50">
+        Lo que ganan los puntos, los problemas que hay que resolver y qué paquetes están por llegar, guardados o entregados.
+      </p>
+      <PickupOrdersOverview orders={pickupOrders} points={points.map((p) => ({ id: p.id, name: p.name }))} />
+    </section>
     <Section
       title="Puntos Dcompras"
       description="Lugares físicos donde el vendedor deja el paquete y el comprador lo retira con su código. Marca cada punto en el mapa y asigna a sus encargados: ellos reciben y entregan desde /punto, con foto de cada recepción."
     >
       <PickupPointsAdmin initialPoints={withOperators} />
     </Section>
+    </>
   );
 }
 

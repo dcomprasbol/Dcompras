@@ -442,6 +442,11 @@ export const dbReady: Promise<unknown> = sql.unsafe(`
   ALTER TABLE orders ADD COLUMN IF NOT EXISTS pickup_collected_amount DOUBLE PRECISION;
   ALTER TABLE orders ADD COLUMN IF NOT EXISTS pickup_returned_at TEXT;
   CREATE INDEX IF NOT EXISTS idx_orders_pickup ON orders(pickup_point_id, pickup_status);
+  -- Ticket del paquete: va en el QR que el vendedor pega en el paquete. Es
+  -- un token aparte (no el id del pedido) porque con el id se abre el
+  -- seguimiento público, que muestra el código de retiro.
+  ALTER TABLE orders ADD COLUMN IF NOT EXISTS pickup_ticket TEXT;
+  CREATE UNIQUE INDEX IF NOT EXISTS idx_orders_pickup_ticket ON orders(pickup_ticket);
 
   -- Seguridad: Supabase publica el esquema "public" por su API REST, y la
   -- clave "anon" (NEXT_PUBLIC_SUPABASE_ANON_KEY) viaja en el navegador. Sin

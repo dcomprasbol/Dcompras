@@ -34,6 +34,7 @@ export const RATE_LIMITS = {
   geo: { name: "geo", limit: 30, windowSec: 60 },
   createStore: { name: "create-store", limit: 5, windowSec: 60 * 60 },
   paymentReceipt: { name: "payment-receipt", limit: 6, windowSec: 60 * 60 },
+  puntoLogin: { name: "punto-login", limit: 8, windowSec: 15 * 60 },
 } satisfies Record<string, RateLimitRule>;
 
 /** IP del cliente. En Vercel la primera de x-forwarded-for es la real. */
