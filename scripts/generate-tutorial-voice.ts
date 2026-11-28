@@ -91,6 +91,12 @@ async function main() {
 
   fs.mkdirSync(OUT_DIR, { recursive: true });
   const previous = JSON.parse(fs.readFileSync(MANIFEST, "utf8")) as { voice: string | null; files: string[] };
+  // La locución actual es de ElevenLabs (cortada de scripts/tutorial/voz-nueva/completo.mp3):
+  // no la pisamos con la voz de Azure/Edge salvo que se pida explícitamente.
+  if (previous.voice?.startsWith("elevenlabs") && !redo) {
+    console.log("La voz actual es de ElevenLabs. Para reemplazarla con Azure/Edge usa --rehacer.");
+    return;
+  }
   const voiceChanged = previous.voice && previous.voice !== voice;
 
   const files: string[] = [];
