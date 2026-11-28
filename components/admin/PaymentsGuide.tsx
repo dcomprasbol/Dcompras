@@ -11,7 +11,7 @@
 // muestra ese video en lugar de las escenas.
 //
 // Todo lo que dice esta guía tiene que ser verdad hoy en el sistema — ver
-// lib/commission.ts (quién paga el 1%), lib/repo.ts → requestPayout /
+// lib/commission.ts (quién paga el porcentaje), lib/repo.ts → requestPayout /
 // confirmPayoutReceived (los tres pasos) y los webhooks de pago (firma y
 // chequeo de monto). Si cambia el flujo, cambiar también estos textos.
 
@@ -35,7 +35,7 @@ type Props = {
 export default function PaymentsGuide({ commissionPercent, commissionPayer, autoQrEnabled, onGoToWallet }: Props) {
   return (
     <div className="space-y-6">
-      <GuideHero autoQrEnabled={autoQrEnabled} payer={commissionPayer} />
+      <GuideHero autoQrEnabled={autoQrEnabled} payer={commissionPayer} percent={commissionPercent} />
       <VideoPlayer commissionPercent={commissionPercent} payer={commissionPayer} />
       <ManualVsAuto />
       <EarningsCalculator commissionPercent={commissionPercent} payer={commissionPayer} />
@@ -62,13 +62,13 @@ export default function PaymentsGuide({ commissionPercent, commissionPayer, auto
 // Encabezado
 // ---------------------------------------------------------------------------
 
-function GuideHero({ autoQrEnabled, payer }: { autoQrEnabled: boolean; payer: Payer }) {
+function GuideHero({ autoQrEnabled, payer, percent }: { autoQrEnabled: boolean; payer: Payer; percent: number }) {
   const benefits = [
     { icon: "bell" as const, title: "Te avisa solo", text: "El pedido se marca pagado sin que revises tu banco." },
     { icon: "check" as const, title: "Sin capturas falsas", text: "El pago lo confirma el banco, no una foto." },
     payer === "vendedor"
-      ? { icon: "wallet" as const, title: "Sin recargos", text: "Tu cliente paga tu precio exacto; tú asumes el 1%." }
-      : { icon: "wallet" as const, title: "Recibes el 100%", text: "El 1% lo paga tu cliente, no se te descuenta." },
+      ? { icon: "wallet" as const, title: "Sin recargos", text: `Tu cliente paga tu precio exacto; tú asumes el ${percent}%.` }
+      : { icon: "wallet" as const, title: "Recibes el 100%", text: `El ${percent}% lo paga tu cliente, no se te descuenta.` },
   ];
   return (
     <div className="overflow-hidden rounded-2xl border border-jade-100 bg-gradient-to-br from-jade-50 via-white to-white p-5">
@@ -157,7 +157,7 @@ function buildChapters(commissionPercent: number, payer: Payer, includeIntro = f
         { caption: t.cobro[1], duration: 3800, render: () => <SceneQr total={total} /> },
         { caption: t.cobro[2], duration: 4200, render: () => <SceneBankOk total={total} /> },
         { caption: t.cobro[3], duration: 4200, render: () => <SceneSellerNotified price={price} /> },
-        { caption: t.cobro[4], duration: 4200, render: () => <SceneWalletUp amount={net} payer={payer} /> },
+        { caption: t.cobro[4], duration: 4200, render: () => <SceneWalletUp amount={net} payer={payer} percent={commissionPercent} /> },
         { caption: t.cobro[5], duration: 7600, render: () => <SceneWhoPays percent={commissionPercent} /> },
       ],
     },
@@ -721,7 +721,7 @@ function CountUp({ to, delay = 0, duration = 1.2 }: { to: number; delay?: number
   return <>{formatBs(v)}</>;
 }
 
-function SceneWalletUp({ amount, payer }: { amount: number; payer: Payer }) {
+function SceneWalletUp({ amount, payer, percent }: { amount: number; payer: Payer; percent: number }) {
   const before = 420;
   return (
     <Phone>
@@ -737,7 +737,7 @@ function SceneWalletUp({ amount, payer }: { amount: number; payer: Payer }) {
       <motion.div {...pop(2.2)} className="mt-auto rounded-lg bg-paper p-2 text-[10px] text-ink/60">
         {payer === "vendedor"
           ? "Elegiste asumir el pago verificado: tu cliente pagó tu precio exacto, sin recargos."
-          : "El 1% del pago verificado lo pagó tu cliente. A ti no se te descuenta nada."}
+          : `El ${percent}% del pago verificado lo pagó tu cliente. A ti no se te descuenta nada.`}
       </motion.div>
     </Phone>
   );
@@ -1344,7 +1344,7 @@ function SceneUploadQr() {
   );
 }
 
-// "Tú eliges quién paga el 1%": la misma compra vista con cada opción,
+// "Tú eliges quién paga el porcentaje": la misma compra vista con cada opción,
 // alternando sola, para que se entienda la diferencia sin leer.
 function SceneWhoPays({ percent }: { percent: number }) {
   const price = 150;

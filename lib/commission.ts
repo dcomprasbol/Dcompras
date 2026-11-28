@@ -1,13 +1,13 @@
 // "Pago verificado": el cargo de Dcompras por cada venta cobrada con QR
-// automático (arrancamos en 1%: el QR bancario en Bolivia es gratis, así que
-// tiene que ser bajo para no darle al vendedor un motivo para saltarse la
-// plataforma). Ajustable sin tocar código vía COMMISSION_PERCENT.
+// automático: 2% desde noviembre de 2026 (arrancamos en 1%). El QR bancario en
+// Bolivia es gratis, así que tiene que ser bajo para no darle al vendedor un
+// motivo para saltarse la plataforma. Ajustable sin tocar código vía COMMISSION_PERCENT.
 //
 // El nombre visible es "Pago verificado" (nunca "comisión" ni "compra
 // protegida"): describe lo que el comprador recibe de verdad — pago
 // confirmado al instante por el banco, sin capturas, con registro. Ver
 // PAYMENT_FEE_LABEL abajo.
-const DEFAULT_COMMISSION_PERCENT = 1;
+const DEFAULT_COMMISSION_PERCENT = 2;
 
 export const PAYMENT_FEE_LABEL = "Pago verificado";
 
@@ -15,7 +15,7 @@ export const PAYMENT_FEE_LABEL = "Pago verificado";
  * Quién paga el pago verificado — lo elige cada vendedor (stores.commission_payer)
  * y se copia en cada pedido al crearlo (orders.commission_payer):
  *  - "comprador" (default): se SUMA arriba del precio; el vendedor recibe el 100%.
- *  - "vendedor": el comprador paga el precio de catálogo; el 1% se descuenta
+ *  - "vendedor": el comprador paga el precio de catálogo; el porcentaje se descuenta
  *    de lo que se le liquida al vendedor. A cambio su tienda lleva el sello
  *    "Sin recargos".
  */

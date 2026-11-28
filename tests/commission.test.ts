@@ -4,9 +4,9 @@ import { calculateCommission, commissionPercent } from "@/lib/commission";
 afterEach(() => vi.unstubAllEnvs());
 
 describe("commissionPercent", () => {
-  it("usa 1% por defecto", () => {
+  it("usa 2% por defecto", () => {
     vi.stubEnv("COMMISSION_PERCENT", "");
-    expect(commissionPercent()).toBe(1);
+    expect(commissionPercent()).toBe(2);
   });
 
   it("respeta COMMISSION_PERCENT", () => {
@@ -16,9 +16,9 @@ describe("commissionPercent", () => {
 
   it("ignora valores inválidos o negativos", () => {
     vi.stubEnv("COMMISSION_PERCENT", "abc");
-    expect(commissionPercent()).toBe(1);
+    expect(commissionPercent()).toBe(2);
     vi.stubEnv("COMMISSION_PERCENT", "-3");
-    expect(commissionPercent()).toBe(1);
+    expect(commissionPercent()).toBe(2);
   });
 
   it("permite comisión 0", () => {

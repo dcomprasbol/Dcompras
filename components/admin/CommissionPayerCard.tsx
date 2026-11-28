@@ -1,6 +1,6 @@
 "use client";
 
-// El vendedor elige quién paga el "Pago verificado" (el 1% de los pedidos
+// El vendedor elige quién paga el "Pago verificado" (el porcentaje de los pedidos
 // cobrados con QR automático). Cada opción explica qué gana y qué cuesta,
 // con números de SU tienda (venta promedio de los últimos 90 días), sin
 // prometer resultados que todavía no medimos.

@@ -353,9 +353,9 @@ export const dbReady: Promise<unknown> = sql.unsafe(`
   );
   CREATE INDEX IF NOT EXISTS rate_limits_window_idx ON rate_limits (window_start);
 
-  -- "Pago verificado" (el 1% de lib/commission.ts): el vendedor elige quién
+  -- "Pago verificado" (el porcentaje de lib/commission.ts): el vendedor elige quién
   -- lo paga. 'comprador' (default) = se suma arriba del precio; 'vendedor' =
-  -- el comprador paga el precio de catálogo y el 1% se descuenta del neto.
+  -- el comprador paga el precio de catálogo y el porcentaje se descuenta del neto.
   -- Se copia en cada pedido al crearlo: cambiar el ajuste nunca recalcula
   -- pedidos viejos.
   ALTER TABLE stores ADD COLUMN IF NOT EXISTS commission_payer TEXT NOT NULL DEFAULT 'comprador';

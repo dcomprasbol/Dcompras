@@ -29,7 +29,7 @@ Responde siempre en español, con lenguaje simple: quien consulta no es programa
 | `app/api/` | Rutas API |
 | `lib/repo.ts` | Acceso a datos (tiendas, productos, pedidos) |
 | `lib/auth.ts` | Quién puede entrar a cada panel |
-| `lib/commission.ts` | El 1% "Pago verificado" |
+| `lib/commission.ts` | El "Pago verificado" (2%) |
 | `lib/pickup.ts`, `lib/pickupRules.ts` | Punto Dcompras (datos y reglas puras) |
 | `lib/infinityPayments.ts`, `lib/sip.ts` | Cobro con QR automático |
 | `scripts/comercial/` | Cómo se arman los anuncios en video (ver `docs/comercial-guion-grabacion.md`) |
@@ -37,7 +37,7 @@ Responde siempre en español, con lenguaje simple: quien consulta no es programa
 ## Decisiones de producto (respetarlas)
 
 - **Sin freemium ni planes pagos** por ahora.
-- El 1% se llama **"Pago verificado"** (nunca "comisión" en textos para el cliente). Por defecto lo paga
+- La tarifa de **2%** se llama **"Pago verificado"** (nunca "comisión" en textos para el cliente). Por defecto lo paga
   el comprador; el vendedor puede asumirlo y gana el sello "Sin recargos".
 - Plazo de liquidación al vendedor: "1 a 2 días hábiles" (pendiente de confirmar por el equipo).
 - **Punto Dcompras**: local físico donde el vendedor deja el paquete y el comprador lo retira.
