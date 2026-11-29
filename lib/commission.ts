@@ -7,7 +7,8 @@
 // protegida"): describe lo que el comprador recibe de verdad — pago
 // confirmado al instante por el banco, sin capturas, con registro. Ver
 // PAYMENT_FEE_LABEL abajo.
-const DEFAULT_COMMISSION_PERCENT = 2;
+/** Porcentaje por defecto (también el valor inicial en pantallas que lo cargan después). */
+export const DEFAULT_COMMISSION_PERCENT = 2;
 
 export const PAYMENT_FEE_LABEL = "Pago verificado";
 

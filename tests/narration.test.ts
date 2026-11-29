@@ -32,3 +32,18 @@ describe("archivos de la locución grabada", () => {
     }
   });
 });
+
+describe("locución grabada del tutorial", () => {
+  it("todas las frases con el porcentaje por defecto tienen su MP3", async () => {
+    const { allTutorialLines } = await import("@/lib/tutorialScript");
+    const { narrationFileId } = await import("@/lib/narration");
+    const { DEFAULT_COMMISSION_PERCENT } = await import("@/lib/commission");
+    const manifest = (await import("@/lib/tutorialVoice.json")).default as { files: string[] };
+    const fs = await import("node:fs");
+    for (const line of allTutorialLines(DEFAULT_COMMISSION_PERCENT)) {
+      const id = narrationFileId(line);
+      expect(manifest.files, line).toContain(id);
+      expect(fs.existsSync(`public/tutorial/voz/${id}.mp3`), line).toBe(true);
+    }
+  });
+});

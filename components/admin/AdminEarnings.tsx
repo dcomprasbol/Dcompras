@@ -1,5 +1,6 @@
 "use client";
 
+import { DEFAULT_COMMISSION_PERCENT } from "@/lib/commission";
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { formatBs, PAYOUT_PROCESSING_TIME } from "@/lib/utils";
@@ -45,7 +46,7 @@ export default function AdminEarnings({ slug }: { slug: string }) {
   const [view, setView] = useState<View>(initialView);
   const [pending, setPending] = useState<Pending | null>(null);
   const [payouts, setPayouts] = useState<Payout[]>([]);
-  const [commissionPercent, setCommissionPercent] = useState(1);
+  const [commissionPercent, setCommissionPercent] = useState(DEFAULT_COMMISSION_PERCENT);
   const [autoQrEnabled, setAutoQrEnabled] = useState(true);
   const [commissionPayer, setCommissionPayer] = useState<"comprador" | "vendedor">("comprador");
   // Sin el QR del vendedor no hay cómo transferirle: no se puede agendar
@@ -69,7 +70,7 @@ export default function AdminEarnings({ slug }: { slug: string }) {
     ]);
     setPending(earningsRes.pending);
     setPayouts(earningsRes.payouts || []);
-    setCommissionPercent(earningsRes.commissionPercent ?? 1);
+    setCommissionPercent(earningsRes.commissionPercent ?? DEFAULT_COMMISSION_PERCENT);
     setAutoQrEnabled(earningsRes.autoQrEnabled ?? false);
     setCommissionPayer(earningsRes.commissionPayer === "vendedor" ? "vendedor" : "comprador");
     setHasPayoutQr(Boolean(storeRes.store?.paymentQrImageUrl));

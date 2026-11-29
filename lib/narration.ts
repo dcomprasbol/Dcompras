@@ -15,6 +15,9 @@ import voiceManifest from "@/lib/tutorialVoice.json";
 
 const AUDIO_BASE = "/tutorial/voz";
 const RECORDED = new Set<string>((voiceManifest as { files: string[] }).files);
+// Versión de la locución en la URL: al cambiar de voz, el navegador no reusa
+// un MP3 viejo guardado en caché aunque el nombre del archivo sea el mismo.
+const VOICE_VERSION = encodeURIComponent((voiceManifest as { voice: string | null }).voice ?? "1");
 
 /** Hay locución grabada para al menos una frase. */
 export function hasRecordedVoice(): boolean {
@@ -135,7 +138,7 @@ export function narrate(sceneId: string, caption: string, onEnd: () => void): ()
 
   const fileId = narrationFileId(caption);
   if (RECORDED.has(fileId)) {
-    const audio = new Audio(`${AUDIO_BASE}/${fileId}.mp3`);
+    const audio = new Audio(`${AUDIO_BASE}/${fileId}.mp3?v=${VOICE_VERSION}`);
     currentAudio = audio;
     audio.onended = done;
     audio.onerror = speak; // sin archivo para esta escena: voz del dispositivo

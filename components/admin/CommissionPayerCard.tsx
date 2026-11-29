@@ -5,6 +5,7 @@
 // con números de SU tienda (venta promedio de los últimos 90 días), sin
 // prometer resultados que todavía no medimos.
 
+import { DEFAULT_COMMISSION_PERCENT } from "@/lib/commission";
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import Icon from "@/components/Icon";
@@ -15,7 +16,7 @@ type Payer = "comprador" | "vendedor";
 export default function CommissionPayerCard({ slug }: { slug: string }) {
   const [payer, setPayer] = useState<Payer | null>(null);
   const [saved, setSaved] = useState<Payer | null>(null);
-  const [percent, setPercent] = useState(1);
+  const [percent, setPercent] = useState(DEFAULT_COMMISSION_PERCENT);
   const [avgTicket, setAvgTicket] = useState(0);
   const [monthlyOrders, setMonthlyOrders] = useState(0);
   const [autoQr, setAutoQr] = useState(true);
@@ -28,7 +29,7 @@ export default function CommissionPayerCard({ slug }: { slug: string }) {
       .then((d) => {
         setPayer(d.commissionPayer ?? "comprador");
         setSaved(d.commissionPayer ?? "comprador");
-        setPercent(d.commissionPercent ?? 1);
+        setPercent(d.commissionPercent ?? DEFAULT_COMMISSION_PERCENT);
         setAvgTicket(d.stats?.avgTicket ?? 0);
         setMonthlyOrders(d.stats?.monthlyOrders ?? 0);
         setAutoQr(Boolean(d.autoQrEnabled));

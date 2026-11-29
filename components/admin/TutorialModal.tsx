@@ -13,6 +13,7 @@
 // empezarlo. Si en la portada elige "Ahora no", vuelve a aparecer la próxima
 // vez que entre.
 
+import { DEFAULT_COMMISSION_PERCENT } from "@/lib/commission";
 import { useCallback, useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import Icon from "@/components/Icon";
@@ -32,7 +33,7 @@ export default function TutorialModal({
 }) {
   const [stage, setStage] = useState<Stage>("cover");
   const [withVoice, setWithVoice] = useState(true);
-  const [percent, setPercent] = useState(1);
+  const [percent, setPercent] = useState(DEFAULT_COMMISSION_PERCENT);
   const [payer, setPayer] = useState<"comprador" | "vendedor">("comprador");
   const [hasQr, setHasQr] = useState(true);
   const [voiceAvailable, setVoiceAvailable] = useState(false);
@@ -43,7 +44,7 @@ export default function TutorialModal({
     fetch(`/api/stores/${slug}/earnings`)
       .then((r) => r.json())
       .then((d) => {
-        setPercent(d.commissionPercent ?? 1);
+        setPercent(d.commissionPercent ?? DEFAULT_COMMISSION_PERCENT);
         setPayer(d.commissionPayer === "vendedor" ? "vendedor" : "comprador");
       })
       .catch(() => {});
