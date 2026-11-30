@@ -8,6 +8,17 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
+        // Paleta oscura de la landing (referencia de estilo tipo Shopify):
+        // fondo casi negro verdoso, tarjetas en capas y bordes finos.
+        noche: {
+          DEFAULT: "#02090a",
+          tarjeta: "#061a1c",
+          panel: "#072720",
+          linea: "#1e2c31",
+          borde: "#133b32",
+          salvia: "#99b3ad",
+          niebla: "#a1a1aa",
+        },
         paper: "#FAFAF8",
         ink: {
           DEFAULT: "#14102A",

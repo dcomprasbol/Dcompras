@@ -1,9 +1,10 @@
 import Link from "next/link";
 import Aparecer from "./Aparecer";
 import Telefono from "./Telefono";
+import { botonPrincipal, etiqueta, tarjeta, texto, titulo } from "./estilo";
 
-// Cómo funciona, mostrado con capturas reales de la plataforma en vez de
-// íconos: tres pasos, una línea cada uno.
+// Cómo funciona, con capturas reales de la plataforma dentro de tarjetas
+// oscuras: tres pasos, una línea cada uno.
 const PASOS = [
   {
     n: "1",
@@ -30,40 +31,38 @@ const PASOS = [
 
 export default function Pasos() {
   return (
-    <section id="como-funciona" className="scroll-mt-16 bg-paper px-5 py-20 md:py-28">
-      <div className="mx-auto max-w-6xl">
+    <section id="como-funciona" className="scroll-mt-20 bg-noche px-5 py-20 md:px-8 md:py-28">
+      <div className="mx-auto max-w-[1280px]">
         <Aparecer className="max-w-2xl">
-          <h2 className="text-balance text-4xl font-semibold leading-[1.05] tracking-[-0.03em] text-ink md:text-5xl">
-            Sigue vendiendo por WhatsApp, pero con los pedidos en orden.
-          </h2>
-          <p className="mt-4 text-lg text-ink/60">Así de simple es empezar.</p>
+          <p className={etiqueta}>Cómo funciona</p>
+          <h2 className={`mt-3 ${titulo}`}>Sigue vendiendo por WhatsApp, pero con los pedidos en orden.</h2>
+          <p className={`mt-5 ${texto}`}>Tres pasos y tu tienda está lista.</p>
         </Aparecer>
 
-        {/* En el celular los pasos se deslizan de lado (como un carrusel) para
-            no apilar tres teléfonos; desde tablet van en tres columnas. */}
-        <ol className="-mx-5 mt-12 flex snap-x snap-mandatory gap-5 overflow-x-auto px-5 pb-2 [scrollbar-width:none] md:mx-0 md:mt-14 md:grid md:grid-cols-3 md:gap-8 md:overflow-visible md:px-0 [&::-webkit-scrollbar]:hidden">
+        {/* En el celular las tarjetas se deslizan de lado; desde tablet van
+            en tres columnas. */}
+        <ol className="-mx-5 mt-12 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-2 [scrollbar-width:none] md:mx-0 md:mt-16 md:grid md:grid-cols-3 md:overflow-visible md:px-0 [&::-webkit-scrollbar]:hidden">
           {PASOS.map((p, i) => (
-            <li key={p.n} className="w-[78%] max-w-[300px] shrink-0 snap-center list-none md:w-auto md:max-w-none">
-              <Aparecer delay={i * 0.1}>
-                <Telefono src={p.img} alt={p.alt} />
-                <div className="mx-auto mt-6 max-w-[280px]">
-                  <p className="text-sm font-semibold text-jade-600">Paso {p.n}</p>
-                  <h3 className="mt-1 text-xl font-semibold tracking-tight text-ink">{p.titulo}</h3>
-                  <p className="mt-1.5 text-base leading-relaxed text-ink/60">{p.texto}</p>
+            <li key={p.n} className="w-[82%] max-w-[340px] shrink-0 snap-center list-none md:w-auto md:max-w-none">
+              <Aparecer delay={i * 0.1} className={`h-full overflow-hidden ${tarjeta}`}>
+                <div className="h-[360px] overflow-hidden bg-gradient-to-b from-noche-panel to-noche-tarjeta px-6 pt-8 md:h-[400px]">
+                  <Telefono src={p.img} alt={p.alt} />
+                </div>
+                <div className="border-t border-noche-linea p-6">
+                  <p className="text-xs font-semibold uppercase tracking-[0.06em] text-jade-400">Paso {p.n}</p>
+                  <h3 className="mt-2 text-2xl font-normal tracking-[-0.01em] text-white">{p.titulo}</h3>
+                  <p className="mt-2 text-base leading-relaxed text-noche-salvia">{p.texto}</p>
                 </div>
               </Aparecer>
             </li>
           ))}
         </ol>
-        <p className="mt-4 text-center text-sm text-ink/45 md:hidden" aria-hidden="true">
+        <p className="mt-4 text-center text-sm text-noche-salvia/70 md:hidden" aria-hidden="true">
           Desliza para ver los 3 pasos →
         </p>
 
-        <Aparecer className="mt-14 flex justify-center">
-          <Link
-            href="/crear-tienda"
-            className="inline-flex min-h-12 items-center justify-center rounded-full bg-ink px-7 text-base font-semibold text-white transition hover:bg-ink-soft active:scale-[0.98]"
-          >
+        <Aparecer className="mt-12 flex justify-center md:mt-16">
+          <Link href="/crear-tienda" className={botonPrincipal}>
             Crear mi tienda gratis
           </Link>
         </Aparecer>

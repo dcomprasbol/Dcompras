@@ -12,7 +12,7 @@ import Pie from "@/components/landing/nueva/Pie";
 
 export default function HomePage() {
   return (
-    <>
+    <div className="min-h-screen bg-noche text-white antialiased">
       <Nav />
       <main>
         <Portada />
@@ -23,6 +23,6 @@ export default function HomePage() {
         <Cierre />
       </main>
       <Pie />
-    </>
+    </div>
   );
 }

@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import CommercialVideo from "@/components/landing/CommercialVideo";
+import { botonFantasma, botonPrincipal } from "./estilo";
 
 // Portada: una idea, un botón y el anuncio real del vendedor (con voz) a la
 // derecha. La red social del título va cambiando sola, como única animación
@@ -55,42 +56,42 @@ export default function Portada() {
         };
 
   return (
-    <section className="relative overflow-hidden bg-ink text-white">
+    <section className="relative -mt-[68px] overflow-hidden bg-noche pt-[68px] text-white">
       <div
-        className="pointer-events-none absolute -top-40 left-1/2 h-[520px] w-[820px] -translate-x-1/2 rounded-full bg-jade-500/15 blur-[120px]"
+        className="pointer-events-none absolute -top-40 left-1/2 h-[520px] w-[820px] -translate-x-1/2 rounded-full bg-jade-500/10 blur-[140px]"
         aria-hidden="true"
       />
-      <div className="relative mx-auto grid max-w-6xl items-center gap-12 px-5 pb-16 pt-12 md:pb-24 md:pt-20 lg:grid-cols-[1.1fr_0.9fr]">
+      <div className="relative mx-auto grid max-w-[1280px] items-center gap-12 px-5 pb-20 pt-14 md:px-8 md:pb-28 md:pt-24 lg:grid-cols-[1.1fr_0.9fr]">
         <div>
           <motion.h1
             {...entrar(0)}
-            className="text-balance text-[2.6rem] font-semibold leading-[1.02] tracking-[-0.035em] sm:text-6xl lg:text-7xl"
+            className="text-balance text-[2.9rem] font-light leading-[1] tracking-[-0.03em] sm:text-7xl lg:text-[88px]"
           >
             Vende por <RedQueCambia />
             <br />
             con tu propia tienda.
           </motion.h1>
 
-          <motion.p {...entrar(0.1)} className="mt-6 max-w-md text-lg leading-relaxed text-white/65">
+          <motion.p {...entrar(0.1)} className="mt-7 max-w-md text-lg leading-relaxed text-noche-salvia">
             Tu cliente ve los precios, elige y paga con QR desde cualquier banco. A ti te llega el pedido ya pagado.
           </motion.p>
 
           <motion.div {...entrar(0.2)} className="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center">
             <Link
               href="/crear-tienda"
-              className="inline-flex min-h-12 items-center justify-center rounded-full bg-jade-500 px-7 text-base font-semibold text-white transition hover:bg-jade-400 active:scale-[0.98]"
+              className={botonPrincipal}
             >
               Crear mi tienda gratis
             </Link>
             <Link
               href="/tiendas"
-              className="inline-flex min-h-12 items-center justify-center rounded-full border border-white/25 px-7 text-base font-medium text-white/90 transition hover:border-white/60"
+              className={botonFantasma}
             >
               Ver tiendas
             </Link>
           </motion.div>
 
-          <motion.ul {...entrar(0.3)} className="mt-7 flex flex-wrap gap-x-5 gap-y-2 text-sm text-white/55">
+          <motion.ul {...entrar(0.3)} className="mt-7 flex flex-wrap gap-x-5 gap-y-2 text-sm text-noche-salvia">
             <li className="flex items-center gap-2">
               <Punto /> Gratis, sin mensualidad
             </li>
@@ -117,7 +118,7 @@ export default function Portada() {
             src="/video/anuncio-vendedor.mp4"
             poster="/video/anuncio-vendedor.jpg"
             label="Anuncio de Dcompras para vendedores: tu tienda en un link y cobros con QR"
-            className="max-w-[320px] border-white/10"
+            className="max-w-[320px] border-noche-linea shadow-[0_20px_60px_rgba(0,0,0,0.5),inset_0_1px_0_#133b32]"
           />
         </motion.div>
       </div>
