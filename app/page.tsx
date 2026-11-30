@@ -1,41 +1,28 @@
-import PromoBar from "@/components/landing/PromoBar";
-import Nav from "@/components/landing/Nav";
-import Hero from "@/components/landing/Hero";
-import Ticker from "@/components/landing/Ticker";
-import Stats from "@/components/landing/Stats";
-import Features from "@/components/landing/Features";
-import HowItWorks from "@/components/landing/HowItWorks";
-import Personalization from "@/components/landing/Personalization";
-import MobileExperience from "@/components/landing/MobileExperience";
-import DashboardPreview from "@/components/landing/DashboardPreview";
-import Audiences from "@/components/landing/Audiences";
-import Pricing from "@/components/landing/Pricing";
-import FAQ from "@/components/landing/FAQ";
-import FinalCta from "@/components/landing/FinalCta";
-import Footer from "@/components/landing/Footer";
-import LandingDemo from "@/components/landing/LandingDemo";
-import BuyerAd from "@/components/landing/BuyerAd";
+// Landing: 5 secciones, cada una con una sola idea (ver rama
+// rediseno-landing). Los componentes de la landing anterior siguen en
+// components/landing/ por si hay que volver atrás.
+import Nav from "@/components/landing/nueva/Nav";
+import Portada from "@/components/landing/nueva/Portada";
+import Pasos from "@/components/landing/nueva/Pasos";
+import Compradores from "@/components/landing/nueva/Compradores";
+import Precio from "@/components/landing/nueva/Precio";
+import Preguntas from "@/components/landing/nueva/Preguntas";
+import Cierre from "@/components/landing/nueva/Cierre";
+import Pie from "@/components/landing/nueva/Pie";
 
 export default function HomePage() {
   return (
     <>
-      <PromoBar />
       <Nav />
-      <Hero />
-      <Ticker />
-      <Stats />
-      <Features />
-      <LandingDemo />
-      <HowItWorks />
-      <Personalization />
-      <MobileExperience />
-      <DashboardPreview />
-      <Audiences />
-      <BuyerAd />
-      <Pricing />
-      <FAQ />
-      <FinalCta />
-      <Footer />
+      <main>
+        <Portada />
+        <Pasos />
+        <Compradores />
+        <Precio />
+        <Preguntas />
+        <Cierre />
+      </main>
+      <Pie />
     </>
   );
 }

@@ -67,7 +67,7 @@ export default function CommercialVideo({ src, poster, label, className = "" }: 
       <button
         type="button"
         onClick={toggleSound}
-        className={`absolute bottom-4 left-1/2 flex -translate-x-1/2 items-center gap-2 rounded-full px-4 py-2 text-xs font-bold shadow-lg transition ${
+        className={`absolute bottom-4 left-1/2 flex min-h-11 -translate-x-1/2 items-center gap-2 whitespace-nowrap rounded-full px-5 text-sm font-bold shadow-lg transition ${
           muted ? "bg-white text-ink" : "bg-ink/80 text-white"
         }`}
       >

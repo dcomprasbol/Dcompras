@@ -5,7 +5,7 @@ import { commissionPercent } from "@/lib/commission";
 // Objeciones reales de alguien que nunca vendió fuera de WhatsApp: dinero,
 // confianza, esfuerzo. Todas las respuestas describen lo que Dcompras hace de
 // verdad hoy — nada de promesas que el producto todavía no cumple.
-const FAQS = [
+export const FAQS = () => [
   {
     q: "¿Es gratis de verdad?",
     a: `Sí. Crear tu tienda, publicar y recibir pedidos no te cuesta nada. Solo cuando te pagan con el QR automático hay un cargo de ${commissionPercent()} % por pago verificado, y tú eliges quién lo paga: tu cliente, que lo ve antes de pagar, o tú, y tu tienda muestra el sello «Sin recargos». Contra entrega no tiene ningún cargo.`,
@@ -45,7 +45,7 @@ export default function FAQ() {
         </RevealOnScroll>
 
         <div className="mt-12 border-t border-white/15">
-          {FAQS.map((item, i) => (
+          {FAQS().map((item, i) => (
             <RevealOnScroll key={item.q} delay={i * 50}>
               <Accordion question={item.q} answer={item.a} dark />
             </RevealOnScroll>
