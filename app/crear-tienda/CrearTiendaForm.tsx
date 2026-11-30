@@ -6,6 +6,7 @@ import Link from "next/link";
 import { createClient } from "@/lib/supabase/client";
 import GoogleButton from "@/components/GoogleButton";
 import LogoutButton from "@/components/LogoutButton";
+import { authErrorMessage } from "@/lib/authErrors";
 import StyleChooser from "@/components/StyleChooser";
 import { suggestedStyleForCategory, type StoreTheme } from "@/lib/storeTheme";
 import {
@@ -121,11 +122,7 @@ export default function CrearTiendaForm({
     });
 
     if (error) {
-      setAccountError(
-        error.message === "User already registered"
-          ? "Ya existe una cuenta con ese email, inicia sesión en vez de crear una nueva"
-          : error.message
-      );
+      setAccountError(authErrorMessage(error));
       setAccountLoading(false);
       return;
     }

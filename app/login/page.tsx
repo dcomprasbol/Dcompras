@@ -1,5 +1,6 @@
 "use client";
 
+import { authErrorMessage } from "@/lib/authErrors";
 import { Suspense, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import Link from "next/link";
@@ -33,7 +34,7 @@ function LoginForm() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
-  const [error, setError] = useState<string | null>(searchParams.get("error"));
+  const [error, setError] = useState<string | null>(searchParams.get("error") ? authErrorMessage(searchParams.get("error")!) : null);
   const [needsEmailConfirm, setNeedsEmailConfirm] = useState(false);
 
   async function handleSubmit(e: React.FormEvent) {
@@ -49,11 +50,7 @@ function LoginForm() {
         options: { emailRedirectTo: `${window.location.origin}/auth/callback${next ? `?next=${encodeURIComponent(next)}` : ""}` },
       });
       if (error) {
-        setError(
-          error.message === "User already registered"
-            ? "Ya existe una cuenta con ese email, inicia sesión en vez de crear una nueva"
-            : error.message
-        );
+        setError(authErrorMessage(error));
         setLoading(false);
         return;
       }
@@ -70,9 +67,7 @@ function LoginForm() {
 
     const { error } = await supabase.auth.signInWithPassword({ email, password });
     if (error) {
-      setError(error.message === "Invalid login credentials"
-        ? "Email o contraseña incorrectos"
-        : error.message);
+      setError(authErrorMessage(error));
       setLoading(false);
       return;
     }

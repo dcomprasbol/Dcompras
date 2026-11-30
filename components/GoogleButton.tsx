@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { authErrorMessage, isInAppBrowser } from "@/lib/authErrors";
 import { createClient } from "@/lib/supabase/client";
 
 function GoogleIcon() {
@@ -37,9 +38,20 @@ export default function GoogleButton({
 }) {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  // Dentro del navegador de Instagram, TikTok o Facebook, Google bloquea el
+  // login (error 403 disallowed_useragent): avisamos antes en vez de mandar
+  // al vendedor a una pantalla de error de Google.
+  const [inApp, setInApp] = useState(false);
+  useEffect(() => setInApp(isInAppBrowser(navigator.userAgent)), []);
 
   async function handleClick() {
     setError(null);
+    if (inApp) {
+      setError(
+        "Google no deja entrar desde el navegador de esta app. Usa tu email abajo, o abre esta página en Chrome o Safari (menú ⋯ → «Abrir en el navegador»)."
+      );
+      return;
+    }
     setLoading(true);
     const supabase = createClient();
     const callbackUrl = new URL("/auth/callback", window.location.origin);
@@ -49,7 +61,7 @@ export default function GoogleButton({
       options: { redirectTo: callbackUrl.toString() },
     });
     if (error) {
-      setError(error.message);
+      setError(authErrorMessage(error));
       setLoading(false);
     }
   }
@@ -65,7 +77,15 @@ export default function GoogleButton({
         <GoogleIcon />
         {loading ? "Redirigiendo..." : label}
       </button>
-      {error && <p className="mt-2 text-xs text-coral-600">{error}</p>}
+      {error ? (
+        <p className="mt-2 text-xs text-coral-600">{error}</p>
+      ) : (
+        inApp && (
+          <p className="mt-2 text-xs text-ink/50">
+            Estás en el navegador de una app (Instagram, TikTok…): ahí Google no funciona. Usa tu email.
+          </p>
+        )
+      )}
     </div>
   );
 }
