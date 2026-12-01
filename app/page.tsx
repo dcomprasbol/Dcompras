@@ -1,9 +1,10 @@
-// Landing: 5 secciones, cada una con una sola idea (ver rama
+// Landing: 6 secciones, cada una con una sola idea (ver rama
 // rediseno-landing). Los componentes de la landing anterior siguen en
 // components/landing/ por si hay que volver atrás.
 import Nav from "@/components/landing/nueva/Nav";
 import Portada from "@/components/landing/nueva/Portada";
 import Pasos from "@/components/landing/nueva/Pasos";
+import Rubros from "@/components/landing/nueva/Rubros";
 import Compradores from "@/components/landing/nueva/Compradores";
 import Precio from "@/components/landing/nueva/Precio";
 import Preguntas from "@/components/landing/nueva/Preguntas";
@@ -17,6 +18,7 @@ export default function HomePage() {
       <main>
         <Portada />
         <Pasos />
+        <Rubros />
         <Compradores />
         <Precio />
         <Preguntas />
