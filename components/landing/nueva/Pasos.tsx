@@ -35,7 +35,7 @@ export default function Pasos() {
       <div className="mx-auto max-w-[1280px]">
         <Aparecer className="max-w-2xl">
           <p className={etiqueta}>Cómo funciona</p>
-          <h2 className={`mt-3 ${titulo}`}>Sigue vendiendo por WhatsApp, pero con los pedidos en orden.</h2>
+          <h2 className={`mt-5 ${titulo}`}>Sigue vendiendo por WhatsApp, pero con los pedidos en orden.</h2>
           <p className={`mt-5 ${texto}`}>Tres pasos y tu tienda está lista.</p>
         </Aparecer>
 
@@ -49,8 +49,8 @@ export default function Pasos() {
                   <Telefono src={p.img} alt={p.alt} />
                 </div>
                 <div className="border-t border-noche-linea p-6">
-                  <p className="text-xs font-semibold uppercase tracking-[0.06em] text-jade-400">Paso {p.n}</p>
-                  <h3 className="mt-2 text-2xl font-normal tracking-[-0.01em] text-white">{p.titulo}</h3>
+                  <p className="font-impact text-sm uppercase tracking-[0.06em] text-jade-400">Paso {p.n}</p>
+                  <h3 className="mt-2 font-impact text-3xl uppercase text-white">{p.titulo}</h3>
                   <p className="mt-2 text-base leading-relaxed text-noche-salvia">{p.texto}</p>
                 </div>
               </Aparecer>

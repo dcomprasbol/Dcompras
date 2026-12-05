@@ -24,7 +24,7 @@ export default function Compradores() {
 
         <Aparecer className="order-1 lg:order-2">
           <p className={etiqueta}>Para tus clientes</p>
-          <h2 className={`mt-3 ${titulo}`}>Compran sin esperar a que les contestes.</h2>
+          <h2 className={`mt-5 ${titulo}`}>Compran sin esperar a que les contestes.</h2>
           <ul className="mt-10 border-t border-noche-linea">
             {PUNTOS.map((p) => (
               <li key={p.t} className="border-b border-noche-linea py-5">

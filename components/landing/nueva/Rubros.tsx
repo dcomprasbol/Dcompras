@@ -32,7 +32,7 @@ export default function Rubros() {
       <div className="mx-auto max-w-[1280px]">
         <Aparecer className="max-w-2xl">
           <p className={etiqueta}>Para todo tipo de tienda</p>
-          <h2 className={`mt-3 ${titulo}`}>Vendas lo que vendas, tu tienda queda lista.</h2>
+          <h2 className={`mt-5 ${titulo}`}>Vendas lo que vendas, tu tienda queda lista.</h2>
           <p className={`mt-5 ${texto}`}>
             Ropa, electrónicos, comida, juguetes, joyas… Cada tienda con su propio estilo según su rubro.
           </p>

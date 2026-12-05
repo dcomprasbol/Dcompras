@@ -9,7 +9,7 @@ export default function Preguntas() {
       <div className="mx-auto grid max-w-[1280px] gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-24">
         <Aparecer>
           <p className={etiqueta}>Ayuda</p>
-          <h2 className={`mt-3 ${titulo}`}>Preguntas frecuentes</h2>
+          <h2 className={`mt-5 ${titulo}`}>Preguntas frecuentes</h2>
           <p className={`mt-5 ${texto}`}>
             ¿Otra duda?{" "}
             <a href="mailto:dcomprasbol@gmail.com" className={enlace}>

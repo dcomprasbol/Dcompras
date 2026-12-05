@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import CommercialVideo from "@/components/landing/CommercialVideo";
-import { botonFantasma, botonPrincipal } from "./estilo";
+import { botonFantasma, botonPrincipal, etiqueta } from "./estilo";
 
 // Portada: una idea, un botón y el anuncio real del vendedor (con voz) a la
 // derecha. La red social del título va cambiando sola, como única animación
@@ -23,7 +23,8 @@ function RedQueCambia() {
   }, [reduce]);
 
   return (
-    <span className="relative inline-grid align-bottom text-jade-400">
+    // Va en su propia línea, igual en celular y computadora.
+    <span className="relative grid text-jade-400">
       {/* La palabra más larga reserva el ancho para que el título no salte. */}
       <span className="invisible col-start-1 row-start-1" aria-hidden="true">
         Instagram
@@ -63,12 +64,14 @@ export default function Portada() {
       />
       <div className="relative mx-auto grid max-w-[1280px] items-center gap-12 px-5 pb-20 pt-14 md:px-8 md:pb-28 md:pt-24 lg:grid-cols-[1.1fr_0.9fr]">
         <div>
+          <motion.p {...entrar(0)} className={etiqueta}>
+            Hecho para vender por TikTok, IG y WhatsApp
+          </motion.p>
           <motion.h1
-            {...entrar(0)}
-            className="text-balance text-[2.9rem] font-light leading-[1] tracking-[-0.03em] sm:text-7xl lg:text-[88px]"
+            {...entrar(0.05)}
+            className="mt-6 text-balance font-impact text-[3.4rem] uppercase leading-[0.92] tracking-[-0.01em] sm:text-7xl lg:text-[96px]"
           >
             Vende por <RedQueCambia />
-            <br />
             con tu propia tienda.
           </motion.h1>
 

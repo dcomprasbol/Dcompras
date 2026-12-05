@@ -11,7 +11,7 @@ export default function Cierre() {
             className="pointer-events-none absolute -bottom-48 left-1/2 h-96 w-[720px] -translate-x-1/2 rounded-full bg-jade-500/15 blur-[120px]"
             aria-hidden="true"
           />
-          <h2 className="relative mx-auto max-w-3xl text-balance text-[2.5rem] font-light leading-[1.05] tracking-[-0.025em] text-white md:text-[64px]">
+          <h2 className="relative mx-auto max-w-3xl text-balance font-impact text-[2.75rem] uppercase leading-[0.95] tracking-[-0.01em] text-white md:text-[72px]">
             Tu próxima venta puede llegar mientras grabas el siguiente video.
           </h2>
           <Link href="/crear-tienda" className={`relative mt-10 ${botonPrincipal}`}>

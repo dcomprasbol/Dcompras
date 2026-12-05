@@ -68,13 +68,13 @@ export default function CarruselRubros({ rubros }: { rubros: Rubro[] }) {
                       className="pointer-events-none absolute -right-10 -top-10 h-48 w-48 rounded-full bg-jade-500/20 blur-3xl transition duration-700 group-hover:bg-jade-500/30"
                       aria-hidden="true"
                     />
-                    <span className="relative text-5xl font-light tracking-[-0.03em] text-white/90 md:text-6xl">
+                    <span className="relative font-impact text-6xl uppercase text-white/90 md:text-7xl">
                       {r.palabra ?? r.titulo}
                     </span>
                   </div>
                 )}
               </div>
-              <h3 className="mt-5 flex items-center gap-2 text-xl font-normal text-white">
+              <h3 className="mt-5 flex items-center gap-2 font-impact text-2xl uppercase text-white">
                 {r.titulo}
                 <span
                   className="text-jade-400 opacity-0 transition group-hover:translate-x-1 group-hover:opacity-100"

@@ -12,14 +12,14 @@ export default function Precio() {
       <div className="mx-auto grid max-w-[1280px] items-center gap-14 lg:grid-cols-[1fr_auto] lg:gap-24">
         <Aparecer>
           <p className={etiqueta}>Precio</p>
-          <h2 className={`mt-3 ${titulo}`}>
+          <h2 className={`mt-5 ${titulo}`}>
             Publicar es gratis.
             <span className="text-noche-salvia/70"> Solo hay un cargo cuando cobras con QR automático.</span>
           </h2>
 
           <div className={`mt-10 max-w-lg p-7 md:p-10 ${tarjetaElevada}`}>
             <div className="flex items-end gap-3">
-              <p className="text-7xl font-light tracking-[-0.04em] text-white">Bs 0</p>
+              <p className="font-impact text-8xl uppercase text-white">Bs 0</p>
               <p className="pb-2.5 text-noche-salvia">al mes, siempre</p>
             </div>
             <ul className="mt-7 space-y-3 text-base text-white/85">
